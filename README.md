@@ -26,8 +26,6 @@
 
 ---
 
-## What it does
-
 Sends a `ping` to your AI coding CLI (Claude, Codex, OpenCode, or Gemini) on a daily schedule. If the call fails, it retries up to 10 times with increasing backoff. Each run produces a timestamped log file.
 
 ## Quickstart with agents
