@@ -48,7 +48,7 @@ Sends a `ping` to your AI coding CLI (Claude, Codex, OpenCode, or Gemini) on a d
 
 Tested on: Ubuntu, Debian, Alpine, Fedora, openSUSE, Kali, Rocky, CentOS, Amazon Linux, Oracle Linux, AlmaLinux, Gentoo
 
-## Quickstart (for agents)
+## Quickstart
 
 ```bash
 git clone https://github.com/hletrd/agentping.git && cd agentping && ./install.sh
@@ -56,7 +56,7 @@ git clone https://github.com/hletrd/agentping.git && cd agentping && ./install.s
 
 That's it. Runs daily at 07:00 KST with Claude Opus by default. Edit `config.sh` to change CLI, model, or schedule.
 
-## Slowstart (for humans)
+## Step by step
 
 ### Prerequisites
 
