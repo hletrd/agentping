@@ -32,8 +32,8 @@ Sends a `ping` to your AI coding CLI (Claude, Codex, OpenCode, or Gemini) on a d
 
 ## Supported CLIs
 
-| CLI | Default Model | Tested |
-|-----|---------------|--------|
+| CLI | Default Model | Tried |
+|-----|---------------|-------|
 | `claude` | `claude-opus-4-8` | Yes |
 | `codex` | `gpt-5.6-sol` | Yes |
 | `opencode` | `claude-opus-4-8` | Yes |
@@ -46,7 +46,7 @@ Sends a `ping` to your AI coding CLI (Claude, Codex, OpenCode, or Gemini) on a d
 | macOS  | launchd   | Supported |
 | Linux  | systemd   | Supported |
 
-Tested on: Ubuntu, Debian, Alpine, Fedora, openSUSE, Kali, Rocky, CentOS, Amazon Linux, Oracle Linux, AlmaLinux, Gentoo
+Distributions tried: Ubuntu, Debian, Alpine, Fedora, openSUSE, Kali, Rocky, CentOS, Amazon Linux, Oracle Linux, AlmaLinux, Gentoo
 
 ## Quickstart
 
@@ -60,7 +60,7 @@ That's it. Runs daily at 07:00 KST with Claude Opus by default. Edit `config.sh`
 
 ### Prerequisites
 
-- One of: [Claude Code](https://docs.anthropic.com/en/docs/claude-code), [Codex](https://github.com/openai/codex), [OpenCode](https://github.com/opencode-ai/opencode), or [Gemini CLI](https://github.com/google-gemini/gemini-cli) — installed and authenticated
+- One of: [Claude Code](https://code.claude.com/docs), [Codex](https://github.com/openai/codex), [OpenCode](https://github.com/opencode-ai/opencode), or [Gemini CLI](https://github.com/google-gemini/gemini-cli), installed and authenticated
 - Bash 4+
 - macOS (launchd) or Linux (systemd)
 
@@ -94,7 +94,7 @@ SCHEDULE_TZ="Asia/Seoul"
 ./agentping.sh
 ```
 
-Check the output — you should see `OK:` followed by a response. A log file is created in `./logs/`.
+Check the output. You should see `OK:` followed by a response. A log file is created in `./logs/`.
 
 ### 4. Install the daily schedule
 
@@ -103,8 +103,8 @@ Check the output — you should see `OK:` followed by a response. A log file is 
 ```
 
 This registers a daily job using:
-- **macOS**: `launchd` (via `~/Library/LaunchAgents/com.agentping.daily.plist`)
-- **Linux**: `systemd` user timer (via `~/.config/systemd/user/agentping.timer`)
+- `launchd` on macOS (via `~/Library/LaunchAgents/com.agentping.daily.plist`)
+- a `systemd` user timer on Linux (via `~/.config/systemd/user/agentping.timer`)
 
 ### 5. Check logs
 
