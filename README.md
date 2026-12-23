@@ -30,93 +30,38 @@
 
 Sends a `ping` to your AI coding CLI (Claude, Codex, OpenCode, or Gemini) on a daily schedule. If the call fails, it retries up to 10 times with increasing backoff. Each run produces a timestamped log file.
 
-## Supported CLIs
+## Quickstart with agents
 
-| CLI | Default Model | Tried |
-|-----|---------------|-------|
-| `claude` | `claude-opus-4-8` | Yes |
-| `codex` | `gpt-5.6-sol` | Yes |
-| `opencode` | `claude-opus-4-8` | Yes |
-| `gemini` | `gemini-4-hydrogen` | Yes |
-
-## Supported Platforms
-
-| Target | Scheduler | Status |
-|--------|-----------|--------|
-| macOS  | launchd   | Supported |
-| Linux  | systemd   | Supported |
-
-Distributions tried: Ubuntu, Debian, Alpine, Fedora, openSUSE, Kali, Rocky, CentOS, Amazon Linux, Oracle Linux, AlmaLinux, Gentoo
-
-## Quickstart
-
-```bash
-git clone https://github.com/hletrd/agentping.git && cd agentping && ./install.sh
+```sh
+claude "Set up https://github.com/hletrd/agentping by following its docs/agent-quickstart.md"
 ```
 
-That's it. Runs daily at 07:00 KST with Claude Opus by default. Edit `config.sh` to change CLI, model, or schedule.
+Codex and other coding agents take the same text.
 
-## Step by step
+## Slowstart for humans
 
-### Prerequisites
+You need git and one of these tools, installed and logged in: [Claude Code](https://code.claude.com/docs), [Codex](https://github.com/openai/codex), [OpenCode](https://github.com/opencode-ai/opencode) or [Gemini CLI](https://github.com/google-gemini/gemini-cli).
 
-- One of: [Claude Code](https://code.claude.com/docs), [Codex](https://github.com/openai/codex), [OpenCode](https://github.com/opencode-ai/opencode), or [Gemini CLI](https://github.com/google-gemini/gemini-cli), installed and authenticated
-- Bash 4+
-- macOS (launchd) or Linux (systemd)
-
-### 1. Clone
+The default is Claude Code. For another tool, set both `CLI` and `MODEL` in [`config.sh`](#configuration) after the `cd`, before the first ping.
 
 ```bash
 git clone https://github.com/hletrd/agentping.git
 cd agentping
+./agentping.sh    # one ping now
+./install.sh      # one ping every day at 07:00
 ```
 
-### 2. Configure (optional)
+The first ping should end like this:
 
-Edit `config.sh`:
-
-```bash
-# CLI tool: claude | codex | opencode | gemini
-CLI="claude"
-
-# Model
-MODEL="claude-opus-4-8"
-
-# Schedule (24h)
-SCHEDULE_HOUR=7
-SCHEDULE_MINUTE=0
-SCHEDULE_TZ="Asia/Seoul"
+```text
+[2026-03-14 07:00:05 KST] OK: Pong!
 ```
 
-### 3. Test manually
+To change the time, edit `config.sh` and run `./install.sh` again. On Linux the time is in `SCHEDULE_TZ` (Seoul by default). On macOS it is the Mac's local time, because launchd has no time zone setting; `install.sh` names `SCHEDULE_TZ` there all the same.
 
-```bash
-./agentping.sh
-```
+The daily job finds your tool only in `/usr/local/bin`, `/usr/bin`, `/bin` and, on macOS, `/opt/homebrew/bin`. If `command -v claude` prints another folder, such as `~/.local/bin`, add that folder to `PATH` in `install.sh` before you run it.
 
-Check the output. You should see `OK:` followed by a response. A log file is created in `./logs/`.
-
-### 4. Install the daily schedule
-
-```bash
-./install.sh
-```
-
-This registers a daily job using:
-- `launchd` on macOS (via `~/Library/LaunchAgents/com.agentping.daily.plist`)
-- a `systemd` user timer on Linux (via `~/.config/systemd/user/agentping.timer`)
-
-### 5. Check logs
-
-```bash
-ls logs/
-# 20260314-070000.log
-
-cat logs/20260314-070000.log
-# [2026-03-14 07:00:00 KST] agentping: starting health check (cli=claude model=claude-opus-4-8)
-# [2026-03-14 07:00:02 KST] attempt 1/10
-# [2026-03-14 07:00:05 KST] OK: Pong!
-```
+`install.sh` registers a `launchd` job on macOS (`~/Library/LaunchAgents/com.agentping.daily.plist`) and a `systemd` user timer on Linux (`~/.config/systemd/user/agentping.timer`). Each ping writes a log file to `logs/`.
 
 ### Uninstall
 
@@ -132,6 +77,24 @@ systemctl --user disable --now agentping.timer
 rm ~/.config/systemd/user/agentping.{service,timer}
 ```
 
+## Supported CLIs
+
+| `CLI` | Example for `MODEL` | Tried |
+|-----|---------------|-------|
+| `claude` | `claude-opus-4-8` | Yes |
+| `codex` | `gpt-5.6-sol` | Yes |
+| `opencode` | `claude-opus-4-8` | Yes |
+| `gemini` | `gemini-4-hydrogen` | Yes |
+
+## Supported Platforms
+
+| Target | Scheduler | Status |
+|--------|-----------|--------|
+| macOS  | launchd   | Supported |
+| Linux  | systemd   | Supported |
+
+Distributions tried: Ubuntu, Debian, Alpine, Fedora, openSUSE, Kali, Rocky, CentOS, Amazon Linux, Oracle Linux, AlmaLinux, Gentoo
+
 ## Configuration
 
 All settings in `config.sh`:
@@ -142,7 +105,7 @@ All settings in `config.sh`:
 | `MODEL` | `claude-opus-4-8` | Model name passed via `--model` |
 | `SCHEDULE_HOUR` | `7` | Hour to run (24h) |
 | `SCHEDULE_MINUTE` | `0` | Minute to run |
-| `SCHEDULE_TZ` | `Asia/Seoul` | Timezone |
+| `SCHEDULE_TZ` | `Asia/Seoul` | Time zone of the logs and, on Linux, of the schedule |
 | `MAX_RETRIES` | `10` | Max retry attempts |
 | `RETRY_DELAY` | `30` | Base delay between retries (seconds, multiplied by attempt) |
 | `TIMEOUT` | `120` | Timeout per CLI call (seconds) |
